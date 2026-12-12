@@ -912,52 +912,38 @@ function fmQuiz(correct){
 window.addEventListener('click',function(e){if(e.target===document.getElementById('fmModal'))closeFM()})
 
 
-/* Latest market headlines: refresh from Business Standard's public RSS via RSS2JSON. */
-const marketRssUrl = 'https://www.business-standard.com/rss/markets-106.rss';
+/* Latest market links: use official finance and market information sources.
+   This avoids sending visitors to third-party subscription or ad-blocker pages. */
 const marketFallbackItems = [
-  {title:'Open the latest market headlines', link:'https://www.business-standard.com/markets', source:'Business Standard Markets'},
-  {title:'View official live equity-market data', link:'https://www.nseindia.com/market-data/live-equity-market', source:'NSE India'},
-  {title:'Check official market-regulator updates', link:'https://www.sebi.gov.in/', source:'SEBI'}
+  {title:'Live Equity Market Data', link:'https://www.nseindia.com/market-data/live-equity-market', source:'NSE India'},
+  {title:'BSE India Market Updates', link:'https://www.bseindia.com/', source:'BSE India'},
+  {title:'SEBI Notifications and Investor Updates', link:'https://www.sebi.gov.in/', source:'SEBI'},
+  {title:'RBI Notifications and Financial Updates', link:'https://www.rbi.org.in/', source:'Reserve Bank of India'},
+  {title:'Economic and Financial News', link:'https://economictimes.indiatimes.com/markets', source:'Economic Times Markets'}
 ];
 function makeTickerItem(item, sourceLabel){
   const a=document.createElement('a');
   a.className='ticker-link';
-  let safeUrl='https://www.business-standard.com/markets';
-  try { const u=new URL(item.link || safeUrl); if(u.protocol==='https:' || u.protocol==='http:') safeUrl=u.href; } catch(e) {}
-  a.href=safeUrl; a.target='_blank'; a.rel='noopener noreferrer';
+  a.href=item.link;
+  a.target='_blank';
+  a.rel='noopener noreferrer';
   const span=document.createElement('span'); span.className='ticker-item';
-  const b=document.createElement('b');
-  const dateText=item.pubDate ? new Date(item.pubDate).toLocaleDateString('en-IN',{day:'2-digit',month:'short'}) : '';
-  b.textContent=(dateText ? 'MARKET • '+dateText : 'MARKET')+': ';
+  const b=document.createElement('b'); b.textContent='MARKET: ';
   span.appendChild(b);
-  span.appendChild(document.createTextNode((item.title || 'Latest finance update')+' — '+(sourceLabel || 'Business Standard')+' →'));
+  span.appendChild(document.createTextNode((item.title || 'Latest finance update')+' — '+(item.source || sourceLabel || 'Official Source')+' →'));
   a.appendChild(span); return a;
 }
-function renderMarketTicker(items, sourceLabel){
+function renderMarketTicker(items){
   const track=document.getElementById('tickerTrack'); if(!track) return;
   track.innerHTML='';
-  const selected=(items && items.length ? items.slice(0,10) : marketFallbackItems);
-  selected.forEach(item=>track.appendChild(makeTickerItem(item,sourceLabel || item.source || 'Market News')));
-  // Duplicate the run for a smooth continuous marquee.
-  selected.forEach(item=>track.appendChild(makeTickerItem(item,sourceLabel || item.source || 'Market News')));
+  marketFallbackItems.forEach(item=>track.appendChild(makeTickerItem(item)));
+  marketFallbackItems.forEach(item=>track.appendChild(makeTickerItem(item)));
   track.classList.remove('is-loading');
-  document.getElementById('tickerLabel').textContent=items && items.length ? '📈 LATEST MARKETS' : '📢 MARKET LINKS';
+  const label=document.getElementById('tickerLabel');
+  if(label) label.textContent='📢 OFFICIAL MARKET LINKS';
 }
-async function loadMarketTicker(){
-  try{
-    const apiUrl='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(marketRssUrl);
-    const response=await fetch(apiUrl,{cache:'no-store'});
-    if(!response.ok) throw new Error('Market feed request failed');
-    const data=await response.json();
-    if(data.status!=='ok' || !Array.isArray(data.items) || !data.items.length) throw new Error('No market headlines returned');
-    renderMarketTicker(data.items,'Business Standard');
-  }catch(error){
-    // Fallback remains useful and does not display invented or stale headlines.
-    renderMarketTicker(marketFallbackItems,'Official Source');
-  }
-}
+function loadMarketTicker(){ renderMarketTicker(marketFallbackItems); }
 loadMarketTicker();
-window.setInterval(loadMarketTicker,30*60*1000);
 
 /* Add a reusable detail view to cards that previously had no click action. */
 const financeTopicDetails={
