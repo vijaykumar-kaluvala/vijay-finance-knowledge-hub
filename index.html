@@ -351,6 +351,26 @@ footer a:hover {
 .hero h1 span {
     color: #ffbf3b !important;
 }
+
+/* Vijay Finance Daily dashboard */
+.vfd-section{margin:34px auto 42px;max-width:1280px;padding:0 22px}
+.vfd-shell{background:linear-gradient(135deg,#082b43,#104d5a);border:1px solid #d8ad4c;border-radius:20px;padding:26px;color:#fff;box-shadow:0 14px 34px #09263b20}
+.vfd-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.vfd-kicker{color:#f5c85b;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.vfd-heading h2{margin:4px 0;color:#fff;font-size:clamp(25px,3vw,34px)}
+.vfd-heading p{margin:0;color:#d7e8ee;font-size:14px}
+.vfd-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.vfd-card{background:#fff;color:#183044;border-radius:14px;padding:18px;min-height:145px;border:1px solid #e7edf0;display:flex;flex-direction:column}
+.vfd-card .vfd-icon{font-size:25px;margin-bottom:7px}
+.vfd-card h3{font-size:17px;margin:0 0 6px;color:#0b4654}
+.vfd-card p{font-size:13px;color:#5d6c78;margin:0 0 12px;flex:1}
+.vfd-card a{color:#126b72;font-weight:800;text-decoration:none;font-size:13px}
+.vfd-card a:hover{text-decoration:underline}
+.vfd-insight{margin-top:14px;background:#fff4d9;color:#283746;border-left:5px solid #e0ad35;border-radius:10px;padding:15px 18px}
+.vfd-insight strong{color:#80580a}.vfd-insight p{margin:5px 0 0;font-size:14px}
+.vfd-note{font-size:11px;color:#d4e3e8;margin:12px 2px 0}
+@media(max-width:900px){.vfd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.vfd-section{padding:0 12px}.vfd-shell{padding:17px}.vfd-grid{grid-template-columns:1fr}.vfd-card{min-height:unset}}
 </style>
 <link rel="stylesheet" href="finance-theme.css"/>
 </head>
@@ -402,6 +422,22 @@ footer a:hover {
     </div>
   </div>
 </div>
+<section class="vfd-section" id="vijay-finance-daily" aria-labelledby="vfd-title">
+  <div class="vfd-shell">
+    <div class="vfd-heading">
+      <div><div class="vfd-kicker">Your daily finance destination</div><h2 id="vfd-title">📊 Vijay Finance Daily</h2><p>Market intelligence • Practical learning • Research • Career growth</p></div>
+      <div class="vfd-kicker">Learn something. Make better decisions.</div>
+    </div>
+    <div class="vfd-grid">
+      <article class="vfd-card"><div class="vfd-icon">📈</div><h3>Market Pulse</h3><p>Check official equity-market information and exchange announcements.</p><a href="https://www.nseindia.com/market-data/live-equity-market" target="_blank" rel="noopener noreferrer">Explore NSE market data →</a></article>
+      <article class="vfd-card"><div class="vfd-icon">🏦</div><h3>Banking &amp; Policy Watch</h3><p>Follow monetary policy, banking updates and regulatory notifications.</p><a href="https://www.rbi.org.in/" target="_blank" rel="noopener noreferrer">Visit RBI →</a></article>
+      <article class="vfd-card"><div class="vfd-icon">🚀</div><h3>IPO &amp; Investor Corner</h3><p>Find official public-issue information and investor education resources.</p><a href="https://www.sebi.gov.in/" target="_blank" rel="noopener noreferrer">Explore SEBI resources →</a></article>
+      <article class="vfd-card"><div class="vfd-icon">🧠</div><h3>Finance Challenge</h3><p>Practise financial analysis, investment decisions, FinTech and ESG concepts.</p><a href="./quiz/index.html">Start the challenge →</a></article>
+    </div>
+    <div class="vfd-insight"><strong>💡 Finance Insight of the Day</strong><p>Liquidity measures a firm's ability to meet short-term obligations. Compare the current ratio with the quick ratio to understand how much the business relies on inventory to meet those obligations.</p></div>
+    <p class="vfd-note">Market and regulatory links open their official external sources. This dashboard does not display or simulate live market prices.</p>
+  </div>
+</section>
 <section id="elite-finance-challenge">
 <div class="section-head">
 <div>
